@@ -1,0 +1,58 @@
+# --- Python / uv ---
+.venv/
+venv/
+.env/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.pyright/
+htmlcov/
+.coverage
+.coverage.*
+coverage.json
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# --- Node / Vite / Vitest ---
+node_modules/
+frontend/dist/
+frontend/.vite/
+coverage/
+*.tsbuildinfo
+
+# --- Local SQLite and runtime artifacts (in-repo dev only) ---
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+/data/
+logs/
+*.log
+
+# --- Packaging (PyInstaller) ---
+*.spec.bak
+
+# --- Playwright (when added) ---
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Editor swap files ---
+*~
