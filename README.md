@@ -11,6 +11,30 @@ A short latency spike can disappear before a speed test starts. NetPulse is desi
 - Open an incident to compare affected and unaffected destinations.
 - Keep measurements local and export a sanitized diagnostic log when needed.
 
+## Repository layout
+
+NetPulse uses a single backend process (monitoring, SQLite, loopback API, tray) and a React dashboard built into that process. Paths match [Architecture](docs/ARCHITECTURE.md).
+
+```text
+backend/
+  app/
+    core/         Application lifecycle, configuration and logging
+    monitoring/   Target scheduling and asynchronous probes
+    analysis/     Baselines, detection and classification
+    database/     Models, queries and write path
+    services/     Metrics, incidents, retention and settings
+    api/          Versioned REST routes and schemas
+    desktop/      Windows tray and native integrations
+  migrations/     Alembic schema revisions
+  tests/          Backend unit and integration tests
+frontend/
+  src/            Dashboard pages, components and client
+  tests/          Frontend unit and component tests
+docs/             Product, architecture, API and quality specifications
+```
+
+Tooling manifests, CI workflows and application entrypoints are added in later tasks (NP-002, NP-003, NP-007).
+
 ## Engineering documentation
 
 | Guide | What it covers |
